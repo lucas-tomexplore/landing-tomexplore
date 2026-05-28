@@ -1,73 +1,49 @@
-# React + TypeScript + Vite
+# TomExplore — Landing Preview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Preview standalone de la landing TomExplore. Projet Vite + React + TS isolé, sans Ionic ni Capacitor, déployable directement sur Vercel.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript
+- Vite
+- GSAP + ScrollTrigger
+- Lenis (smooth scroll)
+- Leaflet + react-leaflet (carte interactive Bento)
 
-## React Compiler
+## Dev local
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Ouvre `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Build production
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm run preview   # sert le dossier dist en local
 ```
+
+## Deploy Vercel
+
+1. Push ce repo sur GitHub
+2. Sur Vercel: New Project → Import du repo GitHub
+3. Vercel auto-detecte Vite, aucune config nécessaire. Deploy.
+
+## Structure
+
+```
+src/
+├── main.tsx              # entrée (charge variables.css + Landing)
+├── theme/variables.css   # tokens (font weights, brand colors)
+└── landing/
+    ├── Landing.tsx       # composition des sections
+    ├── Landing.css
+    ├── components/       # LandingHeader, QrCodePopup, MagneticButton, PhoneMockup, etc.
+    ├── hooks/            # useLenisScroll, useScrollAnimations
+    └── sections/         # HeroSky, BentoFeatures, TripleMockup, Orbits, Stats, Lifestyle, Testimonials, FinalCTA, Footer
+```
+
+Les assets (mockups, logo, vidéo orbits, QR code) sont dans `public/assets/`.
