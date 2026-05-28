@@ -1,0 +1,111 @@
+.qr-code-popup {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.7rem;
+  background: rgba(15, 23, 42, 0.94);
+  color: #fff;
+  border-radius: 1rem;
+  box-shadow:
+    0 1.2rem 2.4rem rgba(15, 23, 42, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: qr-code-popup-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  .qr-code-popup-close {
+    position: absolute;
+    top: -0.55rem;
+    right: -0.55rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #fff;
+    color: #0f172a;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-shadow:
+      0 0.3rem 0.6rem rgba(15, 23, 42, 0.2),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+    transition: transform 0.2s ease, background 0.2s ease;
+
+    svg {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+
+    &:hover {
+      background: #f1f5f9;
+      transform: scale(1.08);
+    }
+  }
+
+  .qr-code-popup-code {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 0.18rem;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .qr-code-popup-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+
+    strong {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    span {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .qr-code-popup {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.55rem 0.85rem 0.55rem 0.55rem;
+    gap: 0.6rem;
+
+    .qr-code-popup-code {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+
+    .qr-code-popup-text {
+      strong {
+        font-size: 0.75rem;
+      }
+      span {
+        font-size: 0.62rem;
+      }
+    }
+  }
+}
+
+@keyframes qr-code-popup-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -1,0 +1,34 @@
+:root {
+  /* Brand */
+  --ion-color-primary: #282e52;
+  --ion-color-primary-rgb: 40, 46, 82;
+  --ion-color-secondary: #70bec6;
+  --ion-color-secondary-rgb: 37, 190, 199;
+
+  /* Font weights */
+  --tex-font-weight-normal: 400;
+  --tex-font-weight-medium: 500;
+  --tex-font-weight-semibold: 600;
+  --tex-font-weight-bold: 700;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #fff;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}

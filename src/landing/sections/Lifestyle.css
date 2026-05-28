@@ -1,0 +1,246 @@
+.lifestyle {
+  padding: 7rem 2rem 8rem;
+  background: #fff;
+  overflow: hidden;
+
+  .lifestyle-wall-wrap {
+    max-width: 100rem;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 4rem 0 2rem;
+  }
+
+  .lifestyle-wall {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+
+  .lifestyle-tile {
+    flex: 0 0 auto;
+    width: clamp(6.5rem, 7.5vw, 8.5rem);
+    height: var(--tile-h, 18rem);
+    margin-top: var(--tile-y, 0);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+      0 1.2rem 2.4rem rgba(15, 23, 42, 0.1),
+      0 0 0 1px rgba(15, 23, 42, 0.04);
+    transform: rotate(var(--tile-rot, 0deg));
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s ease;
+    will-change: transform;
+  }
+
+  .lifestyle-tile:hover {
+    transform: rotate(0deg) translateY(-0.5rem) scale(1.03);
+    box-shadow:
+      0 1.8rem 3.2rem rgba(15, 23, 42, 0.16),
+      0 0 0 1px rgba(15, 23, 42, 0.05);
+    z-index: 5;
+  }
+
+  /* Photo tiles --------------------------------------------------------- */
+  .lifestyle-tile-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    pointer-events: none;
+  }
+
+  .lifestyle-tile--photo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 45%;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 100%);
+    pointer-events: none;
+  }
+
+  .lifestyle-tile-caption {
+    position: absolute;
+    z-index: 2;
+    bottom: 1.2rem;
+    left: 0;
+    right: 0;
+    padding: 0 0.8rem;
+    text-align: center;
+    color: #ffffff;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .lifestyle-tile-city {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: #ffffff;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.55),
+      0 3px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  .lifestyle-tile-country {
+    font-size: 0.7rem;
+    font-weight: var(--tex-font-weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    opacity: 0.92;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.55),
+      0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  .lifestyle-tile--photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.55) 75%, rgba(0, 0, 0, 0.85) 100%);
+    pointer-events: none;
+  }
+
+  /* Item tiles ---------------------------------------------------------- */
+  .lifestyle-tile--item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    background: var(--tile-bg);
+  }
+
+  .lifestyle-tile-emoji {
+    font-size: 2.8rem;
+    line-height: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 0.4rem 0.7rem rgba(15, 23, 42, 0.18));
+  }
+
+  .lifestyle-tile-itemlabel {
+    font-size: 0.78rem;
+    font-weight: var(--tex-font-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tile-text);
+    pointer-events: none;
+  }
+
+  .lifestyle-tile--rose {
+    --tile-bg: linear-gradient(160deg, #ffe4e6 0%, #fecdd3 100%);
+    --tile-text: #9f1239;
+  }
+  .lifestyle-tile--sand {
+    --tile-bg: linear-gradient(160deg, #fef3c7 0%, #fde68a 100%);
+    --tile-text: #92400e;
+  }
+  .lifestyle-tile--ocean {
+    --tile-bg: linear-gradient(160deg, #cffafe 0%, #a5f3fc 100%);
+    --tile-text: #155e75;
+  }
+  .lifestyle-tile--mint {
+    --tile-bg: linear-gradient(160deg, #d1fae5 0%, #a7f3d0 100%);
+    --tile-text: #065f46;
+  }
+  .lifestyle-tile--amber {
+    --tile-bg: linear-gradient(160deg, #fed7aa 0%, #fdba74 100%);
+    --tile-text: #9a3412;
+  }
+  .lifestyle-tile--violet {
+    --tile-bg: linear-gradient(160deg, #ede9fe 0%, #ddd6fe 100%);
+    --tile-text: #5b21b6;
+  }
+  .lifestyle-tile--peach {
+    --tile-bg: linear-gradient(160deg, #ffedd5 0%, #fed7aa 100%);
+    --tile-text: #c2410c;
+  }
+
+  /* Header below the wall ---------------------------------------------- */
+  .lifestyle-header {
+    max-width: 44rem;
+    margin: 3.5rem auto 0;
+    text-align: center;
+  }
+
+  .lifestyle-header h2 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+    color: #0f172a;
+  }
+
+  .lifestyle-header p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: rgba(15, 23, 42, 0.6);
+  }
+
+}
+
+@media (max-width: 991px) {
+  .lifestyle {
+    padding: 5rem 1rem 6rem;
+
+    .lifestyle-wall-wrap {
+      overflow-x: auto;
+      padding: 3rem 1rem 2rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .lifestyle-wall-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lifestyle-wall {
+      justify-content: flex-start;
+      padding: 0 1rem;
+    }
+
+    .lifestyle-tile {
+      width: 7rem;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .lifestyle {
+    padding: 4rem 0.5rem 5rem;
+
+    .lifestyle-tile {
+      width: 6rem;
+    }
+
+    .lifestyle-tile-city {
+      font-size: 0.85rem;
+    }
+
+    .lifestyle-tile-country {
+      font-size: 0.58rem;
+    }
+
+    .lifestyle-tile-emoji {
+      font-size: 2.2rem;
+    }
+
+    .lifestyle-tile-itemlabel {
+      font-size: 0.7rem;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+.floating-object {
+  --float-amp: 12px;
+  animation: floating-object-bob 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-object {
+    animation: none;
+  }
+}
+
+@keyframes floating-object-bob {
+  0%, 100% {
+    transform: translate3d(0, calc(var(--float-amp) * -1), 0) rotate(-0.4deg);
+  }
+  50% {
+    transform: translate3d(0, var(--float-amp), 0) rotate(0.4deg);
+  }
+}

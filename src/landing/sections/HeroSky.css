@@ -1,0 +1,753 @@
+.hero-sky {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  max-height: 100vh;
+  padding: 9.5rem 2rem 0;
+  overflow: hidden;
+  background: #fafbfd;
+  color: #0f172a;
+  isolation: isolate;
+
+  .hero-sky-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-sky-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 0%, transparent 75%);
+  }
+
+  .hero-sky-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .hero-sky-blob-1 {
+    width: 26rem;
+    height: 26rem;
+    top: -6rem;
+    left: -8rem;
+    background: #70bec6;
+    opacity: 0.32;
+  }
+
+  .hero-sky-blob-2 {
+    width: 22rem;
+    height: 22rem;
+    top: 4rem;
+    right: -7rem;
+    background: #fb923c;
+    opacity: 0.25;
+  }
+
+  .hero-sky-blob-3 {
+    width: 20rem;
+    height: 20rem;
+    bottom: -2rem;
+    left: 32%;
+    background: #f472b6;
+    opacity: 0.22;
+  }
+
+  .hero-sky-aurora {
+    display: none;
+  }
+
+  .hero-sky-itinerary {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-sky-itinerary-path {
+    will-change: stroke-dashoffset;
+  }
+
+  .hero-sky-pin {
+    position: absolute;
+    z-index: 2;
+    width: 4rem;
+    height: 4rem;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-sky-pin:hover {
+    transform: translateY(-0.3rem) scale(1.08) !important;
+    z-index: 7;
+
+    .hero-sky-pin-photo {
+      box-shadow:
+        0 1.4rem 2.6rem rgba(15, 23, 42, 0.3),
+        0 0 0 2px var(--pin-color, #25BEC7);
+    }
+
+    .hero-sky-pin-label {
+      box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.16);
+    }
+  }
+
+  .hero-sky-pin-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-image: var(--pin-photo);
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #fff;
+    box-shadow:
+      0 0.8rem 1.8rem rgba(15, 23, 42, 0.22),
+      0 0 0 1px var(--pin-color, #25BEC7);
+    transition: box-shadow 0.35s ease;
+  }
+
+  .hero-sky-pin-photo-departure {
+    --pin-photo: url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=240&h=240&q=80");
+  }
+
+  .hero-sky-pin-photo-rome {
+    --pin-photo: url("https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=240&h=240&q=80");
+  }
+
+  .hero-sky-pin-photo-paris {
+    --pin-photo: url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=240&h=240&q=80");
+  }
+
+  .hero-sky-pin-photo-lisbonne {
+    --pin-photo: url("https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=240&h=240&q=80");
+  }
+
+  .hero-sky-pin-label {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.78rem;
+    font-weight: var(--tex-font-weight-semibold);
+    color: var(--pin-color, #25BEC7);
+    background: #fff;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    box-shadow: 0 0.3rem 0.7rem rgba(15, 23, 42, 0.12);
+    letter-spacing: 0.01em;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .hero-sky-pin-1 {
+    --pin-color: #25BEC7;
+    top: 88.6%;
+    left: 5%;
+    translate: -50% -50%;
+  }
+
+  .hero-sky-pin-2 {
+    --pin-color: #8b5cf6;
+    top: 72.5%;
+    left: 23%;
+    translate: -50% -50%;
+  }
+
+  .hero-sky-pin-3 {
+    --pin-color: #ec4899;
+    top: 46%;
+    left: 75%;
+    translate: -50% -50%;
+  }
+
+  .hero-sky-pin-4 {
+    --pin-color: #f59e0b;
+    top: 14.3%;
+    left: 95%;
+    width: 4.6rem;
+    height: 4.6rem;
+    translate: -50% -50%;
+  }
+
+  .hero-sky-pin-destination {
+    .hero-sky-pin-photo {
+      box-shadow:
+        0 1rem 2.4rem rgba(245, 158, 11, 0.45),
+        0 0 0 1px var(--pin-color);
+    }
+  }
+
+  .hero-sky-pin-pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--pin-color, #f59e0b);
+    animation: hero-pin-pulse 2.2s ease-out infinite;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hero-sky-aurora-streaks {
+    position: absolute;
+    bottom: 18%;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 8px,
+      rgba(255, 255, 255, 0.4) 8px,
+      rgba(255, 255, 255, 0.4) 9px
+    );
+    mask-image:
+      linear-gradient(180deg, transparent 0%, #000 50%, transparent 100%),
+      radial-gradient(ellipse 80% 100% at 50% 50%, #000 0%, transparent 70%);
+    mask-composite: intersect;
+    -webkit-mask-image:
+      linear-gradient(180deg, transparent 0%, #000 50%, transparent 100%),
+      radial-gradient(ellipse 80% 100% at 50% 50%, #000 0%, transparent 70%);
+    -webkit-mask-composite: source-in;
+    opacity: 0.6;
+  }
+
+  .hero-sky-content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+
+  .hero-sky-title {
+    margin: 0 0 0.9rem;
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+  }
+
+  .hero-sky-title-line {
+    display: block;
+    overflow: hidden;
+    padding: 0.06em 0;
+  }
+
+  .hero-sky-title-word {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  .hero-sky-subtitle {
+    max-width: 28rem;
+    margin: 0 auto 1.4rem;
+    font-size: clamp(0.88rem, 1vw, 0.98rem);
+    line-height: 1.5;
+    color: rgba(15, 23, 42, 0.55);
+    font-weight: var(--tex-font-weight-medium);
+  }
+
+  .hero-sky-cta-wrap {
+    display: inline-flex;
+    justify-content: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-sky-primary-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0 1.6rem;
+    height: 3.2rem;
+    background: #fff;
+    color: #0f172a;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: var(--tex-font-weight-semibold);
+    letter-spacing: -0.005em;
+    transition: background 0.25s ease, transform 0.25s ease,
+      box-shadow 0.25s ease;
+    box-shadow:
+      0 0.6rem 1.4rem rgba(15, 23, 42, 0.1),
+      0 0 0 1px rgba(15, 23, 42, 0.04);
+
+    .hero-sky-primary-cta-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background: #f8fafc;
+      transform: translateY(-2px);
+      box-shadow:
+        0 0.9rem 2rem rgba(15, 23, 42, 0.15),
+        0 0 0 1px rgba(15, 23, 42, 0.06);
+    }
+  }
+
+  .hero-sky-rating {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: rgba(15, 23, 42, 0.55);
+  }
+
+  .hero-sky-rating-stars {
+    color: #f59e0b;
+    letter-spacing: 0.05em;
+    font-size: 0.92rem;
+  }
+
+  .hero-sky-rating-text strong {
+    color: #0f172a;
+    font-weight: 700;
+  }
+
+  .hero-sky-stage {
+    position: relative;
+    z-index: 4;
+    max-width: 64rem;
+    margin: 4rem auto 0;
+    height: 20rem;
+  }
+
+  .hero-sky-phone {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 28rem;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    will-change: transform;
+  }
+
+  .hero-sky-floating-card {
+    position: absolute;
+    z-index: 6;
+    background: #fff;
+    padding: 0.85rem 1.15rem 0.85rem 0.85rem;
+    border-radius: 1.1rem;
+    box-shadow:
+      0 1.2rem 2.6rem rgba(15, 23, 42, 0.12),
+      0 0 0 1px rgba(15, 23, 42, 0.04);
+    will-change: transform;
+    min-width: 13rem;
+    cursor: grab;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s ease;
+  }
+
+  .hero-floating-card-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .hero-floating-card-thumb {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.85rem;
+    background-image: var(--thumb-photo);
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    box-shadow:
+      inset 0 0 0 1px rgba(15, 23, 42, 0.06),
+      0 0.35rem 0.8rem rgba(15, 23, 42, 0.12);
+  }
+
+  .hero-floating-card-thumb-place {
+    --thumb-photo: url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=200&h=200&q=80");
+  }
+
+  .hero-floating-card-thumbs {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    .hero-floating-card-thumb-mini {
+      display: block;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      background-image: var(--thumb-photo);
+      background-size: cover;
+      background-position: center;
+      border: 2px solid #fff;
+      box-shadow: 0 0.3rem 0.7rem rgba(15, 23, 42, 0.18);
+
+      & + .hero-floating-card-thumb-mini {
+        margin-left: -0.7rem;
+      }
+    }
+
+    .hero-floating-card-thumb-paris {
+      --thumb-photo: url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=200&h=200&q=80");
+    }
+    .hero-floating-card-thumb-rome {
+      --thumb-photo: url("https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=200&h=200&q=80");
+    }
+    .hero-floating-card-thumb-lisbonne {
+      --thumb-photo: url("https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=200&h=200&q=80");
+    }
+  }
+
+  .hero-floating-card-label {
+    font-size: 0.72rem;
+    color: rgba(15, 23, 42, 0.55);
+    line-height: 1.2;
+    font-weight: var(--tex-font-weight-medium);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .hero-floating-card-value {
+    font-size: 1rem;
+    color: #0f172a;
+    line-height: 1.25;
+    margin-top: 0.15rem;
+
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  /* Favoris — lift + slight uncurl + heart blip on thumb */
+  .hero-sky-floating-card-left {
+    top: 30%;
+    left: 6%;
+    transform: rotate(-3deg);
+  }
+
+  .hero-sky-floating-card-left:hover {
+    transform: rotate(-1deg) translateY(-0.4rem) scale(1.025) !important;
+    box-shadow:
+      0 1.6rem 3rem rgba(15, 23, 42, 0.18),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  .hero-sky-floating-card-left:hover .hero-floating-card-thumb {
+    transform: scale(1.08) rotate(-3deg);
+  }
+
+  .hero-floating-card-thumb {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Itinéraire — slight tilt + city avatars fan out */
+  .hero-sky-floating-card-right {
+    top: 30%;
+    right: 6%;
+    transform: rotate(3deg);
+  }
+
+  .hero-sky-floating-card-right:hover {
+    transform: rotate(5deg) translateY(-0.4rem) scale(1.025) !important;
+    box-shadow:
+      0 1.6rem 3rem rgba(15, 23, 42, 0.18),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  .hero-floating-card-thumbs .hero-floating-card-thumb-mini {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-sky-floating-card-right:hover .hero-floating-card-thumbs {
+    .hero-floating-card-thumb-mini:nth-child(1) {
+      transform: translateX(-0.35rem) rotate(-5deg);
+    }
+    .hero-floating-card-thumb-mini:nth-child(2) {
+      transform: translateY(-0.2rem);
+    }
+    .hero-floating-card-thumb-mini:nth-child(3) {
+      transform: translateX(0.35rem) rotate(5deg);
+    }
+  }
+
+  .hero-sky-sticker {
+    position: absolute;
+    z-index: 5;
+    background: #fff;
+    box-shadow:
+      0 1rem 2.2rem rgba(15, 23, 42, 0.1),
+      0 0 0 1px rgba(15, 23, 42, 0.04);
+    will-change: transform;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s ease,
+      filter 0.3s ease;
+  }
+
+  /* Review — uncurls (rotate inverse) + stars brighten */
+  .hero-sky-sticker-review {
+    top: 76%;
+    right: 28%;
+    width: 12rem;
+    padding: 0.7rem 0.9rem 0.65rem;
+    border-radius: 0.85rem;
+    transform: rotate(5deg);
+  }
+
+  .hero-sky-sticker-review:hover {
+    transform: rotate(-2deg) scale(1.035) !important;
+    box-shadow:
+      0 1.4rem 2.8rem rgba(15, 23, 42, 0.18),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  .hero-sticker-review-stars {
+    transition: filter 0.3s ease, letter-spacing 0.3s ease;
+  }
+
+  .hero-sky-sticker-review:hover .hero-sticker-review-stars {
+    filter: brightness(1.15) saturate(1.4) drop-shadow(0 0 0.3rem rgba(245, 158, 11, 0.5));
+    letter-spacing: 0.12em;
+  }
+
+  .hero-sticker-review-stars {
+    color: #f59e0b;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.35rem;
+  }
+
+  .hero-sticker-review-quote {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: #0f172a;
+    font-style: italic;
+    font-weight: var(--tex-font-weight-medium);
+  }
+
+  .hero-sticker-review-author {
+    font-size: 0.7rem;
+    color: rgba(15, 23, 42, 0.5);
+    font-weight: var(--tex-font-weight-medium);
+  }
+
+  .hero-sky-sticker-polaroid {
+    width: 7.5rem;
+    padding: 0.5rem 0.5rem 0.7rem;
+    border-radius: 0.5rem;
+    box-shadow:
+      0 1.4rem 2.8rem rgba(15, 23, 42, 0.18),
+      0 0 0 1px rgba(15, 23, 42, 0.05);
+  }
+
+  .hero-sticker-polaroid-photo {
+    display: block;
+    width: 100%;
+    height: 6.5rem;
+    border-radius: 0.35rem;
+    background-image: var(--polaroid-photo);
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-sticker-polaroid-photo-rome {
+    --polaroid-photo: url("https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=320&h=320&q=80");
+  }
+
+  .hero-sticker-polaroid-caption {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: var(--tex-font-weight-semibold);
+    color: #0f172a;
+    padding: 0 0.15rem;
+  }
+
+  .hero-sticker-polaroid-pin {
+    font-size: 0.85rem;
+    line-height: 1;
+    filter: drop-shadow(0 0.1rem 0.15rem rgba(15, 23, 42, 0.25));
+  }
+
+  .hero-sky-sticker-plane {
+    background: none;
+    box-shadow: none;
+    width: 4.6rem;
+    height: 4.6rem;
+    filter: drop-shadow(0 0.9rem 1.4rem rgba(14, 116, 144, 0.32));
+  }
+
+  /* Polaroid Rome — picked up (lift + more tilt) + photo zooms inside */
+  .hero-sky-sticker-suitcase {
+    top: 14%;
+    left: 5%;
+    transform: rotate(-6deg);
+  }
+
+  .hero-sky-sticker-suitcase:hover {
+    transform: rotate(-12deg) translateY(-0.5rem) scale(1.035) !important;
+    box-shadow:
+      0 1.8rem 3.4rem rgba(15, 23, 42, 0.24),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  /* Plane — glides diagonally */
+  .hero-sky-sticker-search {
+    top: 60%;
+    left: 8%;
+    transform: rotate(12deg);
+  }
+
+  .hero-sky-sticker-search:hover {
+    transform: translate(0.8rem, -0.6rem) rotate(18deg) scale(1.05) !important;
+    filter: drop-shadow(0 1.4rem 1.8rem rgba(14, 116, 144, 0.5));
+  }
+
+  .hero-sky-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6rem;
+    background: linear-gradient(180deg, transparent, #fff);
+    z-index: 3;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero-sky {
+    padding: 8.5rem 1.25rem 0;
+
+    .hero-sky-itinerary-path {
+      d: path("M 40 600 C 220 480, 380 540, 540 480 C 720 420, 860 540, 1160 320");
+    }
+
+    .hero-sky-stage {
+      margin-top: 3.5rem;
+      height: 18rem;
+    }
+
+    .hero-sky-phone {
+      width: 25rem;
+    }
+
+    .hero-sky-floating-card-left {
+      left: 2%;
+    }
+
+    .hero-sky-floating-card-right {
+      right: 2%;
+    }
+
+    .hero-sky-floating-card-bottom {
+      left: 6%;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-sky {
+    min-height: auto;
+    max-height: none;
+    padding: 7.5rem 1rem 3rem;
+
+    .hero-sky-itinerary,
+    .hero-sky-pin,
+    .hero-sky-sticker,
+    .hero-sky-floating-card,
+    .hero-sky-aurora-streaks {
+      display: none;
+    }
+
+    .hero-sky-content {
+      max-width: 100%;
+    }
+
+    .hero-sky-stage {
+      margin-top: 2.5rem;
+      height: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .hero-sky-phone {
+      position: relative;
+      width: 75vw;
+      max-width: 20rem;
+      left: auto;
+      right: auto;
+    }
+
+    .hero-sky-rating {
+      margin-top: 2.2rem;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .hero-sky {
+    padding: 7rem 1rem 2.5rem;
+
+    .hero-sky-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      max-width: 18rem;
+      margin: 0 auto;
+    }
+
+    .hero-sky-primary-cta {
+      justify-content: center;
+    }
+
+    .hero-sky-phone {
+      width: 70vw;
+      max-width: 18rem;
+    }
+  }
+}
+
+@keyframes hero-card-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.6rem;
+  }
+}
+
+@keyframes hero-pin-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+

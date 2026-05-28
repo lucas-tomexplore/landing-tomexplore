@@ -1,0 +1,149 @@
+.phone-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 25rem;
+  aspect-ratio: 195 / 400;
+
+  .phone-mockup-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 13%/6.3%;
+    padding: max(0.12rem, 0.7%);
+    background:
+      linear-gradient(
+        135deg,
+        #5a5d62 0%,
+        #8a8d92 18%,
+        #3a3d42 38%,
+        #6a6d72 55%,
+        #2a2d32 78%,
+        #4a4d52 100%
+      );
+    box-shadow:
+      inset 0 0 0 0.04rem rgba(255, 255, 255, 0.18),
+      inset 0 0 0.2rem rgba(0, 0, 0, 0.5),
+      0 0.6rem 1.2rem rgba(15, 23, 42, 0.12),
+      0 1.4rem 2.4rem rgba(15, 23, 42, 0.1);
+  }
+
+  .phone-mockup-bezel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(13% - 0.6%)/calc(6.3% - 0.3%);
+    padding: max(0.18rem, 0.9%);
+    background: #000;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+
+  .phone-mockup-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 11%/5.5%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &.phone-mockup-screen--neutral {
+      background: #e2e8f0;
+    }
+
+    &.phone-mockup-screen--light {
+      background: #ffffff;
+    }
+
+    > img,
+    > video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+  }
+
+  .phone-mockup-island {
+    position: absolute;
+    top: 1.7%;
+    left: 50%;
+    width: 32%;
+    height: 4.2%;
+    background: #000;
+    border-radius: 100px;
+    transform: translateX(-50%);
+    z-index: 3;
+    box-shadow:
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+  }
+
+  .phone-mockup-placeholder-label {
+    font-size: 0.7rem;
+    font-weight: var(--tex-font-weight-semibold);
+    color: rgba(15, 23, 42, 0.32);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+  }
+
+  .phone-mockup-btn {
+    position: absolute;
+    background: linear-gradient(
+      90deg,
+      #2a2d32 0%,
+      #4a4d52 35%,
+      #6a6d72 50%,
+      #3a3d42 70%,
+      #1a1d22 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+    z-index: 1;
+  }
+
+  .phone-mockup-btn-action {
+    top: 13%;
+    left: -0.18rem;
+    width: 0.22rem;
+    height: 2.3%;
+    border-radius: 1px 0 0 1px;
+  }
+
+  .phone-mockup-btn-vol-up {
+    top: 18.5%;
+    left: -0.18rem;
+    width: 0.22rem;
+    height: 4.3%;
+    border-radius: 1px 0 0 1px;
+  }
+
+  .phone-mockup-btn-vol-down {
+    top: 24.5%;
+    left: -0.18rem;
+    width: 0.22rem;
+    height: 4.3%;
+    border-radius: 1px 0 0 1px;
+  }
+
+  .phone-mockup-btn-power {
+    top: 20.5%;
+    right: -0.18rem;
+    width: 0.22rem;
+    height: 7.5%;
+    border-radius: 0 1px 1px 0;
+    background: linear-gradient(
+      270deg,
+      #2a2d32 0%,
+      #4a4d52 35%,
+      #6a6d72 50%,
+      #3a3d42 70%,
+      #1a1d22 100%
+    );
+  }
+}
