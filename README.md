@@ -48,3 +48,4 @@ src/
 
 Les assets (mockups, logo, vidéo orbits, QR code) sont dans `public/assets/`.
 # landing-tomexplore
+# landing-tomexplore
